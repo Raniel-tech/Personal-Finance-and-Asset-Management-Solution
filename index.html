@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personal Finance & Asset Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>Personal Finance Dashboard</h1>
+    <p class="lead">Manage your money and grow your wealth effortlessly</p>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+
+      <!-- Transactions -->
+      <div class="card">
+        <h2>Transactions</h2>
+        <form id="transaction-form" class="form-row" autocomplete="off">
+          <select id="type" required>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <input id="category" type="text" placeholder="Category (Salary, Rent...)" required />
+          <input id="amount" type="number" placeholder="Amount" required />
+          <input id="date" type="date" required />
+          <button type="submit" class="btn">Add</button>
+        </form>
+        <ul id="transaction-list" class="list"></ul>
+      </div>
+
+      <!-- Budgets & Goals -->
+      <div class="card">
+        <h2>Budgets & Goals</h2>
+        <div class="budget-goals-grid">
+          <div>
+            <h3>Budgets</h3>
+            <form id="budget-form" class="form-row" autocomplete="off">
+              <input id="budget-cat" type="text" placeholder="Category" required />
+              <input id="budget-limit" type="number" placeholder="Limit" required />
+              <button class="btn" type="submit">Add Budget</button>
+            </form>
+            <ul id="budget-list" class="list small"></ul>
+          </div>
+          <div>
+            <h3>Goals</h3>
+            <form id="goal-form" class="form-row" autocomplete="off">
+              <input id="goal-title" type="text" placeholder="Goal title" required />
+              <input id="goal-target" type="number" placeholder="Target amount" required />
+              <button class="btn" type="submit">Add Goal</button>
+            </form>
+            <ul id="goal-list" class="list small"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary & Charts -->
+      <div class="card">
+        <h2>Summary</h2>
+        <div class="summary-grid">
+          <div class="summary-card income-card">
+            <div class="label">Total Income</div>
+            <div id="total-income" class="value">0</div>
+          </div>
+          <div class="summary-card expense-card">
+            <div class="label">Total Expenses</div>
+            <div id="total-expenses" class="value">0</div>
+          </div>
+          <div class="summary-card balance-card">
+            <div class="label">Balance</div>
+            <div id="balance" class="value">0</div>
+          </div>
+        </div>
+
+        <h3>Fixed Expenses</h3>
+        <ul id="fixed-list" class="list small"></ul>
+
+        <h3>Charts</h3>
+        <div class="charts">
+          <div class="chart-container">
+            <canvas id="income-expenses-chart"></canvas>
+          </div>
+          <div class="chart-container">
+            <canvas id="budget-chart"></canvas>
+          </div>
+          <div class="chart-container">
+            <canvas id="goals-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assets -->
+      <div class="card">
+        <h2>Assets</h2>
+        <form id="asset-form" class="form-row" autocomplete="off">
+          <input id="asset-name" type="text" placeholder="Asset name (Savings, Car...)" required />
+          <input id="asset-value" type="number" placeholder="Value" required />
+          <button class="btn" type="submit">Add Asset</button>
+        </form>
+        <ul id="asset-list" class="list"></ul>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Finance Tracker MVP — Raniel Mutuku © 2025</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
